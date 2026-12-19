@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a43">
+<title>ProCV Builder</title>
+<style>
+:root{--navy:#102a43;--blue:#2563eb;--ink:#172b4d;--muted:#62748a;--line:#d9e2ec;--bg:#f3f6fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(120deg,#102a43,#2563eb);color:#fff;padding:22px 16px}
+.wrap{max-width:1120px;margin:auto;padding:18px}
+h1{margin:0 0 6px;font-size:25px}header p{margin:0;color:#dbeafe}
+.progress{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.step{background:#e7edf5;color:#52657a;padding:9px 13px;border-radius:30px;font-size:13px}.step.active{background:#dbeafe;color:#1d4ed8;font-weight:bold}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #102a4308}
+h2{font-size:19px;margin:0 0 14px;color:#102a43}h3{font-size:15px;margin:18px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700;color:#42566e}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:14px;background:#fff;color:#172b4d}textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #bfdbfe;border-color:#3b82f6}
+.muted{font-size:12px;color:var(--muted);line-height:1.5}.checkrow{display:flex;align-items:center;gap:9px;margin:12px 0}.checkrow input{width:auto}
+button{border:0;border-radius:9px;padding:11px 15px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;font-size:14px}
+button.secondary{background:#e8eef7;color:#17324d}button.danger{background:#fee2e2;color:#991b1b}.actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:space-between;margin-top:16px}
+.item{border:1px dashed #cbd5e1;border-radius:12px;padding:13px;margin:12px 0}.itemhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.hidden{display:none!important}.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.theme{border:2px solid #dbe3ed;border-radius:12px;padding:12px;cursor:pointer;background:white}.theme.selected{border-color:#2563eb;background:#eff6ff}
+.swatch{height:72px;border-radius:7px;margin-bottom:9px;background:linear-gradient(90deg,#1e3a8a 30%,#fff 30%);border:1px solid #ddd}.theme:nth-child(2) .swatch{background:#fff;border-top:9px solid #222}.theme:nth-child(3) .swatch{background:linear-gradient(90deg,#0f4c81 34%,#fff 34%)}.theme:nth-child(4) .swatch{background:#f5f0e8;border-left:8px solid #b68b5c}.theme:nth-child(5) .swatch{background:#fff;border:1px solid #999}.theme:nth-child(6) .swatch{background:linear-gradient(135deg,#172554 40%,#e0e7ff 40%)}.theme:nth-child(7) .swatch{background:#111827;border-bottom:8px solid #c5a45b}
+#preview{background:#fff;max-width:850px;margin:15px auto;padding:34px;box-shadow:0 5px 24px #102a4318;min-height:700px;color:#202b3c}
+.cv-head{display:flex;gap:20px;align-items:center;border-bottom:2px solid #2563eb;padding-bottom:18px;margin-bottom:18px}.cv-photo{width:105px;height:120px;object-fit:cover;border-radius:7px;background:#e5e7eb}.cv-name{font-size:27px;font-weight:800;margin:0 0 7px}.cv-contact{font-size:12px;color:#526174;line-height:1.7}
+.cv-section{margin:17px 0;break-inside:avoid}.cv-section h3{font-size:14px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #cbd5e1;padding-bottom:5px;color:#1e40af}.cv-section p,.cv-section li{font-size:12px;line-height:1.55;margin:4px 0}.cv-entry{margin:9px 0;break-inside:avoid}.cv-entry strong{font-size:13px}.cv-entry small{color:#64748b}.cv-list{padding-left:18px;margin:5px 0}
+.theme-classic .cv-head{border-color:#222}.theme-classic .cv-section h3{color:#222}
+.theme-corporate .cv-head{background:#eff6ff;padding:18px;border:0}.theme-corporate .cv-section h3{color:#075985}
+.theme-elegant{font-family:Georgia,serif}.theme-elegant .cv-head{border-color:#b68b5c}.theme-elegant .cv-section h3{color:#8b6b45}
+.theme-ats .cv-head{border-color:#333}.theme-ats .cv-section h3{color:#222;text-transform:none;letter-spacing:0}
+.theme-creative .cv-head{background:#172554;color:#fff;padding:18px;border:0}.theme-creative .cv-contact{color:#dbeafe}.theme-creative .cv-section h3{color:#4338ca}
+.theme-executive .cv-head{border-color:#c5a45b}.theme-executive .cv-section h3{color:#8a6a22}
+footer{text-align:center;color:#718096;padding:22px;font-size:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding:12px}.panel{padding:14px}#preview{padding:20px}.cv-head{align-items:flex-start}.cv-photo{width:82px;height:100px}.cv-name{font-size:21px}}
+@media print{
+ body{background:#fff}.no-print,header,.progress,footer{display:none!important}
+ #preview{display:block!important;max-width:none;margin:0;padding:12mm;box-shadow:none;min-height:0}
+ @page{size:A4;margin:0}
+ .cv-section,.cv-entry{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>ProCV Builder</h1><p>সহজে তৈরি করুন Professional CV • Free PDF Download</p></div></header>
+<main class="wrap">
+<div class="progress no-print"><span class="step active" id="s1">১. তথ্য পূরণ</span><span class="step" id="s2">২. Theme নির্বাচন</span><span class="step" id="s3">৩. Preview & PDF</span></div>
+
+<section id="formStep">
+<div class="panel">
+<h2>Personal Information | ব্যক্তিগত তথ্য</h2>
+<div class="grid">
+<div class="field"><label>Full Name / পূর্ণ নাম *</label><input id="name" placeholder="Your full name"></div>
+<div class="field"><label>Professional Title / পেশাগত পরিচয়</label><input id="title" placeholder="e.g. Sales Executive"></div>
+<div class="field"><label>Phone Number / মোবাইল নম্বর *</label><input id="phone" placeholder="+8801XXXXXXXXX"></div>
+<div class="field"><label>Email Address</label><input id="email" type="email" placeholder="name@email.com"></div>
+<div class="field"><label>Date of Birth</label><input id="dob" type="date"></div>
+<div class="field"><label>Gender</label><select id="gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+<div class="field"><label>Nationality</label><input id="nationality" value="Bangladeshi"></div>
+<div class="field"><label>Marital Status</label><select id="marital"><option value="">Select</option><option>Single</option><option>Married</option><option>Other</option></select></div>
+<div class="field"><label>Profile Photo</label><input id="photo" type="file" accept="image/*"><span class="muted">ঐচ্ছিক। পরিষ্কার, পাসপোর্ট-স্টাইল ছবি ব্যবহার করুন।</span></div>
+<div class="field"><label>Religion (Optional)</label><input id="religion" placeholder="Optional"></div>
+<div class="field full"><label>Career Objective</label><textarea id="objective" placeholder="Write a short career objective..."></textarea></div>
+<div class="field full"><label>Professional Summary (Optional)</label><textarea id="summary" placeholder="Briefly describe your professional strengths..."></textarea></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Address Information | ঠিকানা</h2>
+<div class="grid">
+<div class="field full"><label>Present Address / বর্তমান ঠিকানা</label><textarea id="present" placeholder="House/Road, Area, District, Post Code"></textarea></div>
+<div class="field full"><label>Permanent Address / স্থায়ী ঠিকানা</label><textarea id="permanent" placeholder="House/Road, Area, District, Post Code"></textarea></div>
+</div>
+<label class="checkrow"><input type="checkbox" id="sameAddress"> Same as Present Address (বর্তমান ঠিকানার মতো)</label>
+</div>
+
+<div class="panel">
+<h2>Educational Qualification | শিক্ষাগত যোগ্যতা</h2>
+<div id="educationList"></div><button type="button" class="secondary" onclick="addEducation()">+ Add Education</button>
+</div>
+
+<div class="panel">
+<h2>Work Experience | কাজের অভিজ্ঞতা (Optional)</h2>
+<p class="muted">অভিজ্ঞতা না থাকলে ফাঁকা রাখতে পারবে।</p>
+<div id="experienceList"></div><button type="button" class="secondary" onclick="addExperience()">+ Add Experience</button>
+</div>
+
+<div class="panel">
+<h2>Skills | দক্ষতা (Optional)</h2>
+<div class="field"><label>Skills (কমা দিয়ে আলাদা করো)</label><textarea id="skills" placeholder="Communication, Microsoft Word, Excel, Customer Service"></textarea></div>
+</div>
+
+<div class="panel">
+<h2>Additional Information | অতিরিক্ত তথ্য (সব ঐচ্ছিক)</h2>
+<div class="grid">
+<div class="field full"><label>Training & Certifications</label><textarea id="training" placeholder="Course name — Institute — Year"></textarea></div>
+<div class="field"><label>Languages</label><input id="languages" placeholder="Bangla, English"></div>
+<div class="field"><label>Projects</label><textarea id="projects" placeholder="Project name and brief details"></textarea></div>
+<div class="field"><label>Achievements</label><textarea id="achievements" placeholder="Awards or achievements"></textarea></div>
+<div class="field"><label>References</label><textarea id="references" placeholder="Available upon request"></textarea></div>
+</div>
+</div>
+<div class="actions no-print"><span class="muted">* চিহ্নিত তথ্য পূরণ করা প্রয়োজন।</span><button onclick="goThemes()">Next: Choose Theme →</button></div>
+</section>
+
+<section id="themeStep" class="hidden">
+<div class="panel no-print"><h2>Choose Your CV Theme</h2><p class="muted">পছন্দের ডিজাইন নির্বাচন করো। তথ্য একই থাকবে, শুধু CV-এর সাজানো ধরন বদলাবে।</p>
+<div class="themes" id="themes"></div>
+<div class="actions"><button class="secondary" onclick="showStep('formStep',1)">← Back</button><button onclick="makePreview()">Next: Preview →</button></div></div>
+</section>
+
+<section id="previewStep" class="hidden">
+<div class="panel no-print"><h2>CV Preview</h2><p class="muted">তথ্য ঠিক আছে কি না দেখে নাও। PDF ডাউনলোড করতে Print / Save as PDF চাপো।</p>
+<div class="actions"><button class="secondary" onclick="showStep('themeStep',2)">← Change Theme</button><button onclick="window.print()">Download / Print PDF</button></div></div>
+<div id="preview"></div>
+<div class="actions no-print"><button class="secondary" onclick="showStep('formStep',1)">Edit Information</button><button onclick="window.print()">Download PDF</button></div>
+</section>
+</main>
+<footer>ProCV Builder • Your information stays in this browser. No account required.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let photoData='',selectedTheme='modern',eduCount=0,expCount=0;
+const themeData=[['modern','Modern Professional'],['classic','Classic'],['corporate','Corporate Blue'],['elegant','Elegant'],['ats','ATS Friendly'],['creative','Creative'],['executive','Executive']];
+function showStep(id,n){['formStep','themeStep','previewStep'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');[1,2,3].forEach(i=>$('s'+i).classList.toggle('active',i===n));window.scrollTo(0,0)}
+function addEducation(){let id=++eduCount,div=document.createElement('div');div.className='item';div.innerHTML=`<div class="itemhead"><strong>Education ${id}</strong><button class="danger" type="button" onclick="this.closest('.item').remove()">Remove</button></div><div class="grid"><div class="field"><label>Exam / Degree Name</label><input data-e="exam" placeholder="SSC / HSC / B.A."></div><div class="field"><label>Board / University</label><input data-e="board" placeholder="Education Board / University"></div><div class="field"><label>Institution Name</label><input data-e="institution" placeholder="School / College / University"></div><div class="field"><label>Group / Subject</label><input data-e="subject" placeholder="Science / Business Studies"></div><div class="field"><label>Passing Year</label><input data-e="year" placeholder="2024"></div><div class="field"><label>Result / GPA / CGPA</label><input data-e="result" placeholder="GPA 5.00"></div></div>`;$('educationList').appendChild(div)}
+function addExperience(){let id=++expCount,div=document.createElement('div');div.className='item';div.innerHTML=`<div class="itemhead"><strong>Experience ${id}</strong><button class="danger" type="button" onclick="this.closest('.item').remove()">Remove</button></div><div class="grid"><div class="field"><label>Company Name</label><input data-x="company"></div><div class="field"><label>Designation</label><input data-x="role"></div><div class="field"><label>Duration</label><input data-x="duration" placeholder="Jan 2023 – Dec 2024"></div><div class="field full"><label>Responsibilities / Description</label><textarea data-x="details"></textarea></div></div>`;$('experienceList').appendChild(div)}
+addEducation();
+$('sameAddress').addEventListener('change',e=>{if(e.target.checked)$('permanent').value=$('present').value});
+$('present').addEventListener('input',()=>{if($('sameAddress').checked)$('permanent').value=$('present').value});
+$('photo').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)});
+$('themes').innerHTML=themeData.map(([id,name])=>`<div class="theme ${id==='modern'?'selected':''}" data-theme="${id}" onclick="selectTheme('${id}')"><div class="swatch"></div><strong>${name}</strong></div>`).join('');
+function selectTheme(id){selectedTheme=id;document.querySelectorAll('.theme').forEach(x=>x.classList.toggle('selected',x.dataset.theme===id))}
+function val(id){return $(id).value.trim()}
+function goThemes(){if(!val('name')||!val('phone')){alert('Please enter Full Name and Phone Number.');return}showStep('themeStep',2)}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function section(title,body){return body?`<section class="cv-section"><h3>${title}</h3>${body}</section>`:''}
+function lines(text){return esc(text).split(/\n+/).filter(Boolean).map(x=>`<p>${x}</p>`).join('')}
+function makePreview(){
+ let edu=[...document.querySelectorAll('#educationList .item')].map(x=>Object.fromEntries([...x.querySelectorAll('[data-e]')].map(i=>[i.dataset.e,i.value.trim()]))).filter(x=>Object.values(x).some(Boolean));
+ let exp=[...document.querySelectorAll('#experienceList .item')].map(x=>Object.fromEntries([...x.querySelectorAll('[data-x]')].map(i=>[i.dataset.x,i.value.trim()]))).filter(x=>Object.values(x).some(Boolean));
+ let eduHtml=edu.map(x=>`<div class="cv-entry"><strong>${esc(x.exam)}</strong> ${x.subject?'— '+esc(x.subject):''}<br><small>${esc(x.institution)} ${x.board?' | '+esc(x.board):''} ${x.year?' | '+esc(x.year):''} ${x.result?' | '+esc(x.result):''}</small></div>`).join('');
+ let expHtml=exp.map(x=>`<div class="cv-entry"><strong>${esc(x.role)}</strong> ${x.company?'— '+esc(x.company):''}<br><small>${esc(x.duration)}</small>${x.details?`<p>${esc(x.details)}</p>`:''}</div>`).join('');
+ let skill=val('skills').split(',').map(x=>x.trim()).filter(Boolean);
+ let contact=[val('phone'),val('email'),val('present')].filter(Boolean).map(esc).join(' • ');
+ let personal=[['Date of Birth',val('dob')],['Gender',val('gender')],['Nationality',val('nationality')],['Marital Status',val('marital')],['Religion',val('religion')]].filter(x=>x[1]).map(x=>`<p><strong>${x[0]}:</strong> ${esc(x[1])}</p>`).join('');
+ let photo=photoData?`<img class="cv-photo" src="${photoData}" alt="Profile photo">`:'';
+ let html=`<div class="theme-${selectedTheme}"><div class="cv-head">${photo}<div><h1 class="cv-name">${esc(val('name'))}</h1>${val('title')?`<strong>${esc(val('title'))}</strong><br>`:''}<div class="cv-contact">${contact}</div></div></div>
+ ${section('Career Objective',lines(val('objective')))}
+ ${section('Professional Summary',lines(val('summary')))}
+ ${section('Work Experience',expHtml)}
+ ${section('Educational Qualification',eduHtml)}
+ ${section('Skills',skill.length?`<ul class="cv-list">${skill.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')}
+ ${section('Personal Details',personal)}
+ ${section('Present Address',lines(val('present')))}
+ ${section('Permanent Address',lines(val('permanent')))}
+ ${section('Training & Certifications',lines(val('training')))}
+ ${section('Languages',lines(val('languages')))}
+ ${section('Projects',lines(val('projects')))}
+ ${section('Achievements',lines(val('achievements')))}
+ ${section('References',lines(val('references')))}
+ </div>`;
+ $('preview').innerHTML=html;showStep('previewStep',3)
+}
+</script>
+</body></html>
