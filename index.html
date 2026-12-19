@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <style>
+.field-error {
+  border: 2px solid #dc2626 !important;
+  background-color: #fef2f2 !important;
+  outline: none;
+}
+  </style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f766e">
@@ -465,5 +472,49 @@ function makePreview(){
   showStep('previewStep',3);
 }
 </script>
+  <script>
+function validateBeforeNext(formContainer) {
+  const scope = formContainer || document;
+  const requiredFields = scope.querySelectorAll('[required]');
+  let firstEmpty = null;
+
+  requiredFields.forEach(field => {
+    const val = (field.type === 'checkbox' || field.type === 'radio')
+      ? field.checked
+      : field.value.trim();
+    if (!val) {
+      field.classList.add('field-error');
+      if (!firstEmpty) firstEmpty = field;
+    } else {
+      field.classList.remove('field-error');
+    }
+  });
+
+  if (firstEmpty) {
+    firstEmpty.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    firstEmpty.focus({ preventScroll: true });
+    return false;
+  }
+  return true;
+}
+
+document.addEventListener('input', e => {
+  if (e.target.classList?.contains('field-error') && e.target.value.trim()) {
+    e.target.classList.remove('field-error');
+  }
+});
+
+document.addEventListener('change', e => {
+  if (e.target.classList?.contains('field-error')) {
+    const ok = (e.target.type === 'checkbox' || e.target.type === 'radio')
+      ? e.target.checked
+      : e.target.value.trim();
+    if (ok) e.target.classList.remove('field-error');
+  }
+});
+
+// Wire to Next: Choose Theme button:
+// if (!validateBeforeNext()) return;
+  </script>
 </body>
 </html>
