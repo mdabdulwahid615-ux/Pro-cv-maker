@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <style>
-.field-error {
-  border: 2px solid #dc2626 !important;
-  background-color: #fef2f2 !important;
-  outline: none;
-}
-  </style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f766e">
@@ -36,6 +29,7 @@ label .req{color:#dc2626}
 input,select,textarea{width:100%;padding:9px 11px;border:1px solid #94a3b8;border-radius:5px;font:inherit;font-size:13.5px;background:#fff;color:#0f172a}
 textarea{min-height:68px;resize:vertical}
 input:focus,textarea:focus,select:focus{outline:2px solid #99f6e4;border-color:#0f766e}
+.field-error{border:2px solid #dc2626!important;background-color:#fef2f2!important;outline:none}
 .muted{font-size:12px;color:#64748b;line-height:1.4}
 .checkrow{display:flex;align-items:center;gap:8px;margin:10px 0;font-weight:700;color:#065f46;cursor:pointer}
 .checkrow input{width:auto;transform:scale(1.1)}
@@ -158,7 +152,7 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
   <div class="panel-head">Personal Information</div>
   <div class="panel-body">
     <div class="grid">
-      <div class="field"><label>Full Name <span class="req">*</span></label><input id="name" placeholder="e.g. Md. Abdul Wahid"></div>
+      <div class="field"><label>Full Name <span class="req">*</span></label><input id="name" required placeholder="e.g. Md. Abdul Wahid"></div>
       <div class="field"><label>Father's Name</label><input id="father" placeholder="Father's Name"></div>
       <div class="field"><label>Mother's Name</label><input id="mother" placeholder="Mother's Name"></div>
       <div class="field"><label>Date of Birth</label><input id="dob" type="date"></div>
@@ -168,7 +162,7 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
       <div class="field"><label>National ID (NID)</label><input id="nid" placeholder="NID Number (Optional)"></div>
       <div class="field"><label>Marital Status</label><select id="marital"><option value="">Select</option><option>Single</option><option>Married</option><option>Other</option></select></div>
       <div class="field"><label>Blood Group</label><select id="blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
-      <div class="field"><label>Mobile Number <span class="req">*</span></label><input id="phone" placeholder="017XXXXXXXX"></div>
+      <div class="field"><label>Mobile Number <span class="req">*</span></label><input id="phone" required placeholder="017XXXXXXXX"></div>
       <div class="field"><label>Email Address</label><input id="email" type="email" placeholder="example@gmail.com"></div>
       <div class="field"><label>Professional Title</label><input id="title" placeholder="e.g. Quality Controller / Executive"></div>
       <div class="field"><label>Profile Photo</label><input id="photo" type="file" accept="image/*"></div>
@@ -382,11 +376,48 @@ function formatAddr(prefix){
   return parts.join(', ');
 }
 
-function goThemes(){
-  if(!val('name')||!val('phone')){
-    alert('Please enter Name and Mobile Number.');
-    return;
+function validateBeforeNext(formContainer){
+  const scope=formContainer||$('formStep')||document;
+  const requiredFields=scope.querySelectorAll('[required]');
+  let firstEmpty=null;
+
+  requiredFields.forEach(field=>{
+    const ok=(field.type==='checkbox'||field.type==='radio')
+      ?field.checked
+      :Boolean(field.value&&field.value.trim());
+    if(!ok){
+      field.classList.add('field-error');
+      if(!firstEmpty)firstEmpty=field;
+    }else{
+      field.classList.remove('field-error');
+    }
+  });
+
+  if(firstEmpty){
+    firstEmpty.scrollIntoView({behavior:'smooth',block:'center'});
+    firstEmpty.focus({preventScroll:true});
+    return false;
   }
+  return true;
+}
+
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t&&t.classList&&t.classList.contains('field-error')&&t.value&&t.value.trim()){
+    t.classList.remove('field-error');
+  }
+});
+
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t&&t.classList&&t.classList.contains('field-error')){
+    const ok=(t.type==='checkbox'||t.type==='radio')?t.checked:Boolean(t.value&&t.value.trim());
+    if(ok)t.classList.remove('field-error');
+  }
+});
+
+function goThemes(){
+  if(!validateBeforeNext($('formStep')))return;
   showStep('themeStep',2);
 }
 
@@ -472,49 +503,5 @@ function makePreview(){
   showStep('previewStep',3);
 }
 </script>
-  <script>
-function validateBeforeNext(formContainer) {
-  const scope = formContainer || document;
-  const requiredFields = scope.querySelectorAll('[required]');
-  let firstEmpty = null;
-
-  requiredFields.forEach(field => {
-    const val = (field.type === 'checkbox' || field.type === 'radio')
-      ? field.checked
-      : field.value.trim();
-    if (!val) {
-      field.classList.add('field-error');
-      if (!firstEmpty) firstEmpty = field;
-    } else {
-      field.classList.remove('field-error');
-    }
-  });
-
-  if (firstEmpty) {
-    firstEmpty.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    firstEmpty.focus({ preventScroll: true });
-    return false;
-  }
-  return true;
-}
-
-document.addEventListener('input', e => {
-  if (e.target.classList?.contains('field-error') && e.target.value.trim()) {
-    e.target.classList.remove('field-error');
-  }
-});
-
-document.addEventListener('change', e => {
-  if (e.target.classList?.contains('field-error')) {
-    const ok = (e.target.type === 'checkbox' || e.target.type === 'radio')
-      ? e.target.checked
-      : e.target.value.trim();
-    if (ok) e.target.classList.remove('field-error');
-  }
-});
-
-// Wire to Next: Choose Theme button:
-// if (!validateBeforeNext()) return;
-  </script>
 </body>
 </html>
