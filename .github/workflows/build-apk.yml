@@ -36,6 +36,18 @@ jobs:
       - name: Extract project
         run: unzip ProCV_Android_Project_With_Logo.zip -d android-project
 
+              - name: Set app name
+          run: |
+            python3 - <<'PY'
+            import xml.etree.ElementTree as ET
+            ET.register_namespace('android', 'http://schemas.android.com/apk/res/android')
+            path = 'android-project/app/src/main/AndroidManifest.xml'
+            tree = ET.parse(path)
+            app = tree.getroot().find('application')
+            app.set('{http://schemas.android.com/apk/res/android}label', 'ProCV – Smart CV Maker')
+            tree.write(path, encoding='utf-8', xml_declaration=True)
+            PY
+
       - name: Build APK
         run: gradle -p android-project assembleDebug
 
