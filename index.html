@@ -116,6 +116,60 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
   @page{size:A4;margin:0}
   .cv-section,.cv-entry,.sig-wrap{break-inside:avoid}
 }
+
+/* Ten genuinely different CV structures */
+.cv-layout{font-size:12px;line-height:1.5;color:#1e293b}
+.cv-layout .cv-head{margin:0 0 16px;min-width:0}
+.cv-layout .cv-photo{flex:0 0 auto}
+.cv-layout .cv-section{margin:13px 0}
+.cv-layout .cv-section h3{font-size:12px}
+.cv-layout .cv-personal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px}
+.cv-layout .cv-personal-grid p{margin:0;padding:3px 0;border-bottom:1px dotted #cbd5e1;overflow-wrap:anywhere}
+.cv-layout .cv-personal-grid strong{margin-right:4px}
+.cv-layout .cv-main{min-width:0}
+.cv-layout .cv-side{min-width:0}
+.cv-layout .cv-sidebar{display:grid;grid-template-columns:31% 1fr;gap:20px}
+.cv-layout .cv-sidebar .cv-side{padding:14px;background:#f1f5f9}
+.cv-layout .cv-sidebar .cv-main{padding:0 4px}
+.cv-layout .cv-banner{padding:20px;margin:-30px -30px 18px;background:#1e3a8a;color:white;display:flex;align-items:center;gap:18px}
+.cv-layout .cv-banner .cv-name{color:white}
+.cv-layout .cv-banner .cv-contact{color:#dbeafe}
+.cv-layout .cv-banner .cv-photo{border:2px solid white}
+.cv-layout .cv-exec-head{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:7px solid #172554;border-bottom:2px solid #c59b42;padding:16px 0}
+.cv-layout .cv-exec-head .cv-photo{grid-column:2;grid-row:1/4}
+.cv-layout .cv-exec-head .cv-name{font-family:Georgia,serif;font-size:28px;letter-spacing:.5px}
+.cv-layout .cv-corporate-head{background:#e0f2fe;border-left:10px solid #0369a1;padding:18px;display:flex;justify-content:space-between}
+.cv-layout .cv-corporate-head .cv-photo{order:2}
+.cv-layout .cv-teal-layout{display:grid;grid-template-columns:34% 1fr;gap:18px}
+.cv-layout .cv-teal-layout .cv-side{background:#0f766e;color:white;padding:15px;margin:-30px 0 -30px -30px}
+.cv-layout .cv-teal-layout .cv-side h3{color:#ccfbf1;border-color:#5eead4}
+.cv-layout .cv-teal-layout .cv-side p{color:white;overflow-wrap:anywhere}
+.cv-layout .cv-teal-layout .cv-side .cv-photo{max-width:100%;width:100%;height:auto;aspect-ratio:4/5;margin-bottom:12px}
+.cv-layout .cv-minimal-head{text-align:center;display:block;border:0;padding:8px 0 18px}
+.cv-layout .cv-minimal-head .cv-photo{width:76px;height:90px;border:0;border-radius:50%;margin:0 auto 10px}
+.cv-layout .cv-elegant-head{text-align:center;display:block;border:0;padding:8px 0 16px}
+.cv-layout .cv-elegant-head .cv-name{font-family:Georgia,serif;font-size:30px;font-weight:500;letter-spacing:1px}
+.cv-layout .cv-elegant-head .cv-photo{float:right;width:88px;height:105px}
+.cv-layout .cv-creative-layout{display:grid;grid-template-columns:32% 1fr;gap:18px}
+.cv-layout .cv-creative-layout .cv-side{background:#1e1b4b;color:#fff;padding:16px;margin:-30px 0 -30px -30px}
+.cv-layout .cv-creative-layout .cv-side h3{color:#c7d2fe;border-color:#818cf8}
+.cv-layout .cv-creative-layout .cv-side p{color:#eef2ff;overflow-wrap:anywhere}
+.cv-layout .cv-creative-layout .cv-side .cv-photo{width:100%;height:auto;aspect-ratio:4/5}
+.cv-layout .cv-ats-head{display:block;border:0;border-bottom:2px solid #111;padding:0 0 10px}
+.cv-layout .cv-ats-head .cv-photo{float:right;width:75px;height:90px}
+.cv-layout .cv-govt-title{text-align:center;border:1px solid #166534;padding:10px;margin-bottom:12px}
+.cv-layout .cv-govt-title h2{margin:0;font-size:18px;color:#166534;letter-spacing:1px}
+.cv-layout .cv-govt-personal{width:100%;border-collapse:collapse}
+.cv-layout .cv-govt-personal td{border:1px solid #cbd5e1;padding:5px 7px;vertical-align:top}
+.cv-layout .cv-govt-personal td:first-child{width:31%;font-weight:bold;background:#f0fdf4}
+.cv-layout .cv-govt-personal-wrap{display:flex;gap:12px;align-items:flex-start}
+.cv-layout .cv-govt-personal-wrap .cv-photo{width:95px;height:115px}
+.cv-layout .cv-classic-head{border-bottom:2px solid #111;padding-bottom:12px}
+.cv-layout .cv-classic-head .cv-name{text-transform:uppercase;letter-spacing:.5px}
+.cv-layout .cv-layout .cv-table{font-size:11px}
+@media(max-width:620px){.cv-layout .cv-sidebar,.cv-layout .cv-teal-layout,.cv-layout .cv-creative-layout{grid-template-columns:1fr}.cv-layout .cv-teal-layout .cv-side,.cv-layout .cv-creative-layout .cv-side{margin:0;padding:12px}.cv-layout .cv-teal-layout .cv-side .cv-photo,.cv-layout .cv-creative-layout .cv-side .cv-photo{width:88px;height:105px}.cv-layout .cv-banner{margin:-16px -16px 16px;padding:14px}.cv-layout .cv-personal-grid{grid-template-columns:1fr}}
+@media print{.cv-layout .cv-teal-layout .cv-side,.cv-layout .cv-creative-layout .cv-side,.cv-layout .cv-banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
 </style>
 </head>
 <body>
@@ -341,66 +395,51 @@ function makePreview(){
   const exp=[...document.querySelectorAll('#experienceList .item')].map(x=>Object.fromEntries([...x.querySelectorAll('[data-x]')].map(i=>[i.dataset.x,i.value.trim()]))).filter(x=>Object.values(x).some(Boolean));
   const skills=val('skills').split(',').map(x=>x.trim()).filter(Boolean);
   const pAddr=formatAddr('p'),prAddr=$('sameAddress').checked?pAddr:formatAddr('pr');
-  const photo=photoData?`<img class="cv-photo" src="${photoData}" alt="Photo">`:'';
+  const photo=photoData?`<img class="cv-photo" src="${photoData}" alt="Profile photo">`:'';
   const sig=sigData?`<div class="sig-wrap"><div class="sig-box"><img class="sig-img" src="${sigData}" alt="Signature"><div class="sig-line">Applicant's Signature</div></div></div>`:`<div class="sig-wrap"><div class="sig-box"><div style="height:40px"></div><div class="sig-line">Signature (${esc(val('name'))})</div></div></div>`;
-  const eduTable=edu.length?`<table class="cv-table"><thead><tr><th>Examination</th><th>Board/University</th><th>Subject</th><th>Roll</th><th>Year</th><th>Result</th></tr></thead><tbody>${edu.map(e=>`<tr><td><strong>${esc(e.exam)}</strong>${e.institution?`<br><small>${esc(e.institution)}</small>`:''}</td><td>${esc(e.board)}</td><td>${esc(e.subject)}</td><td>${esc(e.roll||'N/A')}</td><td>${esc(e.year)}</td><td>${esc(e.result)}</td></tr>`).join('')}</tbody></table>`:'';
-  const expHtml=exp.map(x=>`<div class="cv-entry"><strong>${esc(x.role)}</strong>${x.company?' — '+esc(x.company):''}<br><small>${esc(x.duration)}${x.addr?' | '+esc(x.addr):''}</small>${x.details?`<p>${esc(x.details)}</p>`:''}</div>`).join('');
-  if(selectedTheme==='govt'){
-    const kv=(k,v)=>v?`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`:'';
-    const personalRows=
-      kv("Name",val('name'))+
-      kv("Father's Name",val('father'))+
-      kv("Mother's Name",val('mother'))+
-      kv("Date of Birth",val('dob'))+
-      kv("Nationality",val('nationality'))+
-      kv("Religion",val('religion'))+
-      kv("Gender",val('gender'))+
-      kv("National ID",val('nid'))+
-      kv("Marital Status",val('marital'))+
-      kv("Blood Group",val('blood'))+
-      kv("Mobile Number",val('phone'))+
-      kv("Email",val('email'));
-    $('preview').innerHTML=`<div class="theme-govt">
-      <div class="cv-govt-banner"><h2>CURRICULUM VITAE</h2><p>${esc(val('title')||'Professional Profile')}</p></div>
-      <section class="cv-section"><h3>Personal Information</h3>
-        <div style="display:flex;gap:14px;align-items:flex-start">
-          <table class="cv-table kv-table" style="flex:1">${personalRows}</table>${photo}
-        </div>
-      </section>
-      ${(pAddr||prAddr)?`<section class="cv-section"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-        <div><h3>Present Address</h3><p style="border:1px solid #cbd5e1;padding:8px;margin:0">${esc(pAddr)}</p></div>
-        <div><h3>Permanent Address</h3><p style="border:1px solid #cbd5e1;padding:8px;margin:0">${esc(prAddr)}</p></div>
-      </div></section>`:''}
-      ${sec('Career Objective',lines(val('objective')))}
-      ${sec('Educational Qualification',eduTable)}
-      ${sec('Work Experience',expHtml)}
-      ${sec('Skills',skills.length?`<p>${skills.map(esc).join(', ')}</p>`:'')}
-      ${sec('Training & Certifications',lines(val('training')))}
-      ${sec('Languages',lines(val('languages')))}
-      ${sec('References',lines(val('references')))}
-      ${sig}
-    </div>`;
-  }else{
-    const contact=[val('phone'),val('email'),pAddr].filter(Boolean).map(esc).join(' • ');
-    const personalList=[
-      ["Father's Name",val('father')],["Mother's Name",val('mother')],['Date of Birth',val('dob')],
-      ['Gender',val('gender')],['Nationality',val('nationality')],['Religion',val('religion')],
-      ['Marital Status',val('marital')],['Blood Group',val('blood')],['NID',val('nid')],
-      ['Present Address',pAddr],['Permanent Address',prAddr]
-    ].filter(x=>x[1]).map(x=>`<p><strong>${esc(x[0])}:</strong> ${esc(x[1])}</p>`).join('');
-    $('preview').innerHTML=`<div class="theme-${selectedTheme}">
-      <div class="cv-head">${photo}<div><h1 class="cv-name">${esc(val('name'))}</h1>${val('title')?`<strong>${esc(val('title'))}</strong><br>`:''}<div class="cv-contact">${contact}</div></div></div>
-      ${sec('Career Objective',lines(val('objective')))}
-      ${sec('Work Experience',expHtml)}
-      ${sec('Educational Qualification',eduTable)}
-      ${sec('Skills',skills.length?`<ul class="cv-list">${skills.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')}
-      ${sec('Training & Certifications',lines(val('training')))}
-      ${sec('Personal Details',personalList)}
-      ${sec('Languages',lines(val('languages')))}
-      ${sec('References',lines(val('references')))}
-      ${sig}
-    </div>`;
+  const eduTable=edu.length?`<table class="cv-table"><thead><tr><th>Examination</th><th>Board / University</th><th>Group / Subject</th><th>Institute</th><th>Year</th><th>Result</th></tr></thead><tbody>${edu.map(e=>`<tr><td><strong>${esc(e.exam)}</strong></td><td>${esc(e.board)}</td><td>${esc(e.subject)}</td><td>${esc(e.institution)}</td><td>${esc(e.year)}</td><td>${esc(e.result)}</td></tr>`).join('')}</tbody></table>`:'';
+  const expHtml=exp.map(x=>`<div class="cv-entry"><strong>${esc(x.role||'Position')}</strong>${x.company?' — '+esc(x.company):''}<br><small>${esc(x.duration)}${x.addr?' | '+esc(x.addr):''}</small>${x.details?`<p>${esc(x.details)}</p>`:''}</div>`).join('');
+  const personal=[['Father’s Name',val('father')],['Mother’s Name',val('mother')],['Date of Birth',val('dob')],['Gender',val('gender')],['Nationality',val('nationality')],['Religion',val('religion')],['National ID',val('nid')],['Marital Status',val('marital')],['Blood Group',val('blood')],['Present Address',pAddr],['Permanent Address',prAddr]] .filter(x=>x[1]);
+  const personalGrid=`<div class="cv-personal-grid">${personal.map(([k,v])=>`<p><strong>${esc(k)}:</strong> ${esc(v)}</p>`).join('')}</div>`;
+  const personalRows=personal.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
+  const contact=[val('phone'),val('email')].filter(Boolean).map(esc).join('  |  ');
+  const name=esc(val('name')),title=esc(val('title'));
+  const head=`<div class="cv-head"><div class="cv-head-text"><h1 class="cv-name">${name}</h1>${title?`<strong>${title}</strong>`:''}<div class="cv-contact">${contact}</div></div>${photo}</div>`;
+  const objective=sec('Career Objective',lines(val('objective')));
+  const personalSec=sec('Personal Information',personalGrid);
+  const educationSec=sec('Educational Qualification',eduTable);
+  const experienceSec=sec('Work Experience',expHtml);
+  const skillsSec=sec('Skills',skills.length?`<ul class="cv-list">${skills.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'');
+  const trainingSec=sec('Training & Certifications',lines(val('training')));
+  const languagesSec=sec('Languages',lines(val('languages')));
+  const referencesSec=sec('References',lines(val('references')));
+  const standardOrder=personalSec+educationSec+experienceSec+skillsSec+trainingSec+languagesSec+referencesSec+sig;
+  let html='';
+  switch(selectedTheme){
+    case 'modern':
+      html=`<div class="cv-layout cv-sidebar theme-modern"><aside class="cv-side">${photo}${sec('Contact',`<p>${contact}</p>`)}${sec('Personal Details',personalGrid)}${skillsSec}${trainingSec}</aside><div class="cv-main"><div class="cv-head"><div><h1 class="cv-name">${name}</h1>${title?`<strong>${title}</strong>`:''}<div class="cv-contact">${contact}</div></div></div>${objective}${educationSec}${experienceSec}${languagesSec}${referencesSec}${sig}</div></div>`;break;
+    case 'executive':
+      html=`<div class="cv-layout theme-executive"><div class="cv-exec-head"><h1 class="cv-name">${name}</h1>${title?`<strong>${title}</strong>`:''}<div class="cv-contact">${contact}</div>${photo}</div>${objective}${personalSec}${educationSec}${experienceSec}${skillsSec}${trainingSec}${languagesSec}${referencesSec}${sig}</div>`;break;
+    case 'corporate':
+      html=`<div class="cv-layout theme-corporate"><div class="cv-corporate-head"><div><h1 class="cv-name">${name}</h1>${title?`<strong>${title}</strong>`:''}<p class="cv-contact">${contact}</p></div>${photo}</div>${objective}${personalSec}${educationSec}${experienceSec}${skillsSec}${trainingSec}${languagesSec}${referencesSec}${sig}</div>`;break;
+    case 'teal':
+      html=`<div class="cv-layout cv-teal-layout theme-teal"><aside class="cv-side">${photo}<h2 style="font-size:17px">${name}</h2>${title?`<p><strong>${title}</strong></p>`:''}${sec('Contact',`<p>${contact}</p>`)}${sec('Personal Details',personalGrid)}${skillsSec}${trainingSec}${languagesSec}</aside><div class="cv-main">${objective}${educationSec}${experienceSec}${referencesSec}${sig}</div></div>`;break;
+    case 'minimal':
+      html=`<div class="cv-layout theme-minimal"><div class="cv-minimal-head">${photo}<h1 class="cv-name">${name}</h1>${title?`<p><strong>${title}</strong></p>`:''}<div class="cv-contact">${contact}</div></div>${objective}${personalSec}${educationSec}${experienceSec}${skillsSec}${trainingSec}${languagesSec}${referencesSec}${sig}</div>`;break;
+    case 'classic':
+      html=`<div class="cv-layout theme-classic"><div class="cv-head cv-classic-head">${photo}<div><h1 class="cv-name">${name}</h1>${title?`<strong>${title}</strong>`:''}<div class="cv-contact">${contact}</div></div></div>${objective}${personalSec}${educationSec}${experienceSec}${skillsSec}${trainingSec}${languagesSec}${referencesSec}${sig}</div>`;break;
+    case 'elegant':
+      html=`<div class="cv-layout theme-elegant"><div class="cv-elegant-head">${photo}<h1 class="cv-name">${name}</h1>${title?`<p><em>${title}</em></p>`:''}<div class="cv-contact">${contact}</div></div>${objective}${personalSec}${educationSec}${experienceSec}${skillsSec}${trainingSec}${languagesSec}${referencesSec}${sig}</div>`;break;
+    case 'ats':
+      html=`<div class="cv-layout theme-ats"><div class="cv-head cv-ats-head">${photo}<h1 class="cv-name">${name}</h1>${title?`<strong>${title}</strong>`:''}<div class="cv-contact">${contact}</div></div>${objective}${personalSec}${educationSec}${experienceSec}${skillsSec}${trainingSec}${languagesSec}${referencesSec}${sig}</div>`;break;
+    case 'creative':
+      html=`<div class="cv-layout cv-creative-layout theme-creative"><aside class="cv-side">${photo}<h2 style="font-size:18px">${name}</h2>${title?`<p><strong>${title}</strong></p>`:''}${sec('Contact',`<p>${contact}</p>`)}${sec('Personal Details',personalGrid)}${skillsSec}${trainingSec}</aside><div class="cv-main">${objective}${educationSec}${experienceSec}${languagesSec}${referencesSec}${sig}</div></div>`;break;
+    case 'govt':
+      html=`<div class="cv-layout theme-govt"><div class="cv-govt-title"><h2>CURRICULUM VITAE</h2><p>${title||'PERSONAL INFORMATION & PROFESSIONAL PROFILE'}</p></div>${sec('Personal Information',`<div class="cv-govt-personal-wrap"><table class="cv-govt-personal">${personalRows}<tr><td>Mobile Number</td><td>${esc(val('phone'))}</td></tr><tr><td>Email</td><td>${esc(val('email'))}</td></tr></table>${photo}</div>`)}${objective}${educationSec}${experienceSec}${skillsSec}${trainingSec}${languagesSec}${referencesSec}${sig}</div>`;break;
+    default:
+      html=`<div class="cv-layout theme-classic">${head}${objective}${standardOrder}</div>`;
   }
+  $('preview').innerHTML=html;
   showStep('previewStep',3);
 }
 </script>
