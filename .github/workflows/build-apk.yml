@@ -34,7 +34,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip ProCV-Android-APK-Project.zip -d android-project
+        run: unzip ProCV_Android_Project_With_Logo.zip -d android-project
 
       - name: Build APK
         run: gradle -p android-project assembleDebug
