@@ -170,6 +170,95 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
 @media(max-width:620px){.cv-layout .cv-sidebar,.cv-layout .cv-teal-layout,.cv-layout .cv-creative-layout{grid-template-columns:1fr}.cv-layout .cv-teal-layout .cv-side,.cv-layout .cv-creative-layout .cv-side{margin:0;padding:12px}.cv-layout .cv-teal-layout .cv-side .cv-photo,.cv-layout .cv-creative-layout .cv-side .cv-photo{width:88px;height:105px}.cv-layout .cv-banner{margin:-16px -16px 16px;padding:14px}.cv-layout .cv-personal-grid{grid-template-columns:1fr}}
 @media print{.cv-layout .cv-teal-layout .cv-side,.cv-layout .cv-creative-layout .cv-side,.cv-layout .cv-banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
+/* ===== NEW LAYOUTS ===== */
+.sw-photoclassic{background:#fff;border-top:6px solid #333;border-bottom:2px solid #333}
+.sw-banner2{background:linear-gradient(180deg,#2c6e7f 30%,#f1f5f9 30%)}
+.sw-blackbar{background:linear-gradient(180deg,#fff 30%,#111 30%,#111 45%,#fff 45%)}
+.sw-blueicon{background:linear-gradient(180deg,#fff 30%,#1d63c9 30%,#1d63c9 45%,#fff 45%)}
+.sw-splitblue{background:linear-gradient(90deg,#fff 58%,#0b8ad9 58%)}
+.sw-redpill{background:linear-gradient(90deg,#12384f 33%,#fff 33%);border-bottom:5px solid #d1344f}
+.sw-bdtable{background:linear-gradient(180deg,#fff 35%,#9db7dc 35%,#9db7dc 50%,#fff 50%);border:1px solid #333}
+
+.cv-layout [data-s]{--ic:"●"}
+.cv-layout [data-s="Career Objective"]{--ic:"◎"}
+.cv-layout [data-s="Personal Information"],.cv-layout [data-s="Personal Details"]{--ic:"☺"}
+.cv-layout [data-s="Educational Qualification"]{--ic:"✎"}
+.cv-layout [data-s="Work Experience"]{--ic:"✔"}
+.cv-layout [data-s="Skills"]{--ic:"★"}
+.cv-layout [data-s="Training & Certifications"]{--ic:"✦"}
+.cv-layout [data-s="Languages"]{--ic:"✆"}
+.cv-layout [data-s="References"]{--ic:"☰"}
+
+/* Photo Classic */
+.theme-photoclassic .pc-head{display:grid;grid-template-columns:110px 1fr 110px;align-items:center;margin-bottom:16px}
+.theme-photoclassic .pc-head .cv-photo{width:110px;height:130px;border:0;border-radius:0}
+.theme-photoclassic .pc-mid{text-align:center;font-family:Georgia,serif}
+.theme-photoclassic .cv-name{font-size:28px;font-weight:400}
+.theme-photoclassic .cv-section h3{font-family:Georgia,serif;font-size:16px;color:#111;border-bottom:1px solid #555;letter-spacing:0}
+
+/* Header Banner */
+.theme-banner2 .b2-banner{margin:-30px -30px 18px;padding:22px 26px;background:#2c6e7f;color:#fff;display:flex;align-items:center;gap:20px}
+.theme-banner2 .b2-banner .cv-photo{width:100px;height:100px;border-radius:50%;border:3px solid #fff}
+.theme-banner2 .b2-banner .cv-name{color:#fff;font-size:28px}
+.theme-banner2 .b2-banner .cv-contact{color:#e0f2f1}
+.theme-banner2 .b2-cols{display:grid;grid-template-columns:36% 1fr;gap:20px}
+.theme-banner2 .b2-left{background:#f1f5f9;padding:12px 12px 12px 30px;margin:0 0 -30px -30px}
+.theme-banner2 .cv-personal-grid{grid-template-columns:1fr}
+.theme-banner2 .cv-section h3{color:#2c6e7f;border:0;font-size:14px}
+.theme-banner2 .cv-section h3::after{content:"";display:block;width:36px;height:3px;background:#64748b;margin-top:4px}
+
+/* Black Bars */
+.theme-blackbar .bb-head{text-align:center;border-bottom:3px solid #111;padding-bottom:12px;margin-bottom:14px;position:relative}
+.theme-blackbar .bb-head .cv-photo{position:absolute;right:0;top:0;width:76px;height:90px;border-radius:0}
+.theme-blackbar .cv-section{position:relative}
+.theme-blackbar .cv-section::before{content:"";position:absolute;left:0;right:0;top:13px;border-top:1px solid #111}
+.theme-blackbar .cv-section h3{position:relative;z-index:1;display:inline-block;background:#111;color:#fff;border:0;padding:4px 26px 4px 12px;clip-path:polygon(0 0,88% 0,100% 100%,0 100%);text-transform:none;letter-spacing:0;font-size:13px}
+.theme-blackbar .cv-list li::marker{content:"➤ "}
+
+/* Blue Icon */
+.theme-blueicon .cv-head{background:#eef4fc;border-color:#1d63c9;padding:14px;border-radius:4px}
+.theme-blueicon .cv-section h3{display:flex;align-items:center;gap:8px;color:#1d63c9;font-size:15px;text-transform:none;letter-spacing:0;border-bottom:1px solid #9db8e0}
+.theme-blueicon .cv-section h3::before{content:var(--ic);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:#1d63c9;color:#fff;border-radius:4px;font-size:14px}
+
+/* Split Blue */
+.theme-splitblue .sb-grid{display:grid;grid-template-columns:58% 1fr;gap:18px;margin:-30px -30px 0}
+.theme-splitblue .sb-left{padding:30px 0 30px 30px}
+.theme-splitblue .sb-name{color:#0b8ad9;font-size:30px}
+.theme-splitblue .sb-band{background:#0b8ad9;color:#fff;font-weight:700;padding:8px 14px 8px 30px;margin:8px 0 14px -30px}
+.theme-splitblue .sb-right{background:#f1f5f9}
+.theme-splitblue .sb-right .cv-photo{width:100%;height:190px;border:0;border-radius:0;display:block}
+.theme-splitblue .sb-panel{padding:6px 16px 16px}
+.theme-splitblue .cv-personal-grid{grid-template-columns:1fr}
+.theme-splitblue .cv-section h3{display:inline-block;background:#0b8ad9;color:#fff;border:0;padding:4px 22px 4px 12px;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%);text-transform:none;letter-spacing:0;font-size:13px}
+
+/* Red Sidebar */
+.theme-redpill .rp-wrap{display:grid;grid-template-columns:33% 1fr;gap:18px}
+.theme-redpill .rp-side{background:#12384f;color:#fff;padding:16px;margin:-30px 0 -30px -30px}
+.theme-redpill .rp-side .cv-photo{width:100%;height:auto;aspect-ratio:1;border:0;margin-bottom:10px}
+.theme-redpill .rp-side p{color:#fff;overflow-wrap:anywhere}
+.theme-redpill .rp-side .cv-personal-grid{grid-template-columns:1fr}
+.theme-redpill .rp-side .cv-personal-grid p{border-color:#2f5a73}
+.theme-redpill .rp-side .cv-list{color:#fff}
+.theme-redpill .rp-side .cv-section h3{background:#d1344f;color:#fff;border:0;border-radius:14px;padding:5px 12px;text-align:center;text-transform:uppercase}
+.theme-redpill .rp-side h3::before{display:none}
+.theme-redpill .rp-main .cv-name{font-size:28px}
+.theme-redpill .rp-main .cv-section h3{display:flex;align-items:center;gap:8px;color:#d1344f;border-bottom:1px solid #d1344f;font-size:14px;text-transform:uppercase}
+.theme-redpill .rp-main .cv-section h3::before{content:var(--ic);display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#d1344f;color:#fff;font-size:12px}
+
+/* BD Table */
+.theme-bdtable .bd-title{text-align:center;position:relative;margin-bottom:14px}
+.theme-bdtable .bd-title h2{margin:0;font-size:24px}
+.theme-bdtable .bd-title p{margin:2px 0}
+.theme-bdtable .bd-title .cv-photo{position:absolute;right:0;top:0;width:80px;height:96px}
+.theme-bdtable .cv-section h3{background:#9db7dc;border:1px solid #333;color:#111;text-transform:none;letter-spacing:0;padding:3px 8px;font-size:13px}
+.theme-bdtable .cv-table th{background:#fff;text-align:center}
+.theme-bdtable .cv-table th,.theme-bdtable .cv-table td{border-color:#333}
+.theme-bdtable .bd-kv{width:100%;border-collapse:collapse}
+.theme-bdtable .bd-kv td{padding:2px 6px;vertical-align:top}
+.theme-bdtable .bd-kv td:first-child{width:30%}
+
+@media(max-width:620px){.theme-banner2 .b2-cols,.theme-splitblue .sb-grid,.theme-redpill .rp-wrap{grid-template-columns:1fr}.theme-banner2 .b2-left,.theme-redpill .rp-side{margin:0}.theme-banner2 .b2-banner,.theme-splitblue .sb-grid{margin:-16px -16px 14px}.theme-splitblue .sb-left{padding:16px}.theme-splitblue .sb-band{margin-left:-16px;padding-left:16px}.theme-photoclassic .pc-head{grid-template-columns:80px 1fr}.theme-photoclassic .pc-head .cv-photo{width:80px;height:96px}}
+@media print{.theme-banner2 .b2-banner,.theme-banner2 .b2-left,.theme-blackbar h3,.theme-blueicon h3::before,.theme-splitblue .sb-band,.theme-splitblue .sb-right,.theme-splitblue h3,.theme-redpill .rp-side,.theme-redpill h3,.theme-redpill h3::before,.theme-bdtable h3{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -258,7 +347,14 @@ const themeData=[
   ['elegant','Elegant Serif','sw-elegant'],
   ['ats','ATS Friendly (Clean)','sw-ats'],
   ['creative','Creative Dark Head','sw-creative'],
-  ['govt','Structured K/V Format','sw-govt']
+  ['govt','Structured K/V Format','sw-govt'],
+  ['photoclassic','Photo Classic','sw-photoclassic'],
+  ['banner2','Header Banner','sw-banner2'],
+  ['blackbar','Black Bars','sw-blackbar'],
+  ['blueicon','Blue Icon','sw-blueicon'],
+  ['splitblue','Split Blue','sw-splitblue'],
+  ['redpill','Red Sidebar','sw-redpill'],
+  ['bdtable','BD Table CV','sw-bdtable']
 ];
 function showStep(id,n){
   ['formStep','themeStep','previewStep'].forEach(x=>$(x).classList.add('hidden'));
@@ -335,7 +431,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
   '"':'&quot;',
   "'":'&#39;'
 }[c]));
-const sec=(title,body)=>body?`<section class="cv-section"><h3>${esc(title)}</h3>${body}</section>`:'';
+const sec=(title,body)=>body?`<section class="cv-section" data-s="${esc(title)}"><h3>${esc(title)}</h3>${body}</section>`:'';
 const lines=t=>esc(t).split(/\n+/).filter(Boolean).map(x=>`<p>${x}</p>`).join('');
 function formatAddr(prefix){
   const parts=[
@@ -434,6 +530,22 @@ function makePreview(){
       html=`<div class="cv-layout theme-ats"><div class="cv-head cv-ats-head">${photo}<h1 class="cv-name">${name}</h1>${title?`<strong>${title}</strong>`:''}<div class="cv-contact">${contact}</div></div>${objective}${personalSec}${educationSec}${experienceSec}${skillsSec}${trainingSec}${languagesSec}${referencesSec}${sig}</div>`;break;
     case 'creative':
       html=`<div class="cv-layout cv-creative-layout theme-creative"><aside class="cv-side">${photo}<h2 style="font-size:18px">${name}</h2>${title?`<p><strong>${title}</strong></p>`:''}${sec('Contact',`<p>${contact}</p>`)}${sec('Personal Details',personalGrid)}${skillsSec}${trainingSec}</aside><div class="cv-main">${objective}${educationSec}${experienceSec}${languagesSec}${referencesSec}${sig}</div></div>`;break;
+    case 'photoclassic':
+      html=`<div class="cv-layout theme-photoclassic"><div class="pc-head">${photo||'<span></span>'}<div class="pc-mid"><h1 class="cv-name">${name}</h1>${title?`<p><em>${title}</em></p>`:''}<div class="cv-contact">${contact}</div></div><span></span></div>${objective}${personalSec}${educationSec}${experienceSec}${skillsSec}${trainingSec}${languagesSec}${referencesSec}${sig}</div>`;break;
+    case 'banner2':
+      html=`<div class="cv-layout theme-banner2"><div class="b2-banner">${photo}<div><h1 class="cv-name">${name}</h1>${title?`<strong>${title}</strong>`:''}<div class="cv-contact">${contact}</div></div></div><div class="b2-cols"><aside class="b2-left">${sec('Personal Details',personalGrid)}${skillsSec}${trainingSec}${languagesSec}</aside><div class="cv-main">${objective}${educationSec}${experienceSec}${referencesSec}${sig}</div></div></div>`;break;
+    case 'blackbar':
+      html=`<div class="cv-layout theme-blackbar"><div class="bb-head">${photo}<h1 class="cv-name">${name}</h1>${title?`<strong>${title}</strong>`:''}<div class="cv-contact">${contact}</div></div>${objective}${personalSec}${educationSec}${experienceSec}${skillsSec}${trainingSec}${languagesSec}${referencesSec}${sig}</div>`;break;
+    case 'blueicon':
+      html=`<div class="cv-layout theme-blueicon"><div class="cv-head">${photo}<div><h1 class="cv-name">${name}</h1>${title?`<strong>${title}</strong>`:''}<div class="cv-contact">${contact}</div></div></div>${objective}${personalSec}${educationSec}${experienceSec}${skillsSec}${trainingSec}${languagesSec}${referencesSec}${sig}</div>`;break;
+    case 'splitblue':
+      html=`<div class="cv-layout theme-splitblue"><div class="sb-grid"><div class="sb-left"><h1 class="cv-name sb-name">${name}</h1>${title?`<div class="sb-band">${title}</div>`:''}${objective}${educationSec}${experienceSec}${trainingSec}</div><div class="sb-right">${photo}<div class="sb-panel">${sec('Contact',`<p>${contact}</p>`)}${sec('Personal Details',personalGrid)}${skillsSec}${languagesSec}${referencesSec}</div></div></div>${sig}</div>`;break;
+    case 'redpill':
+      html=`<div class="cv-layout theme-redpill"><div class="rp-wrap"><aside class="rp-side">${photo}${sec('Contact',`<p>${contact}</p>`)}${sec('Personal Details',personalGrid)}${skillsSec}${trainingSec}</aside><div class="rp-main"><h1 class="cv-name">${name}</h1>${title?`<p><strong>${title}</strong></p>`:''}${objective}${educationSec}${experienceSec}${languagesSec}${referencesSec}${sig}</div></div></div>`;break;
+    case 'bdtable':{
+      const kv=personal.concat([['Mobile',val('phone')],['Email',val('email')]]).filter(x=>x[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td>: ${esc(v)}</td></tr>`).join('');
+      const expTable=exp.length?`<table class="cv-table"><thead><tr><th>Company</th><th>Designation</th><th>Duration</th><th>Location</th></tr></thead><tbody>${exp.map(x=>`<tr><td>${esc(x.company)}</td><td>${esc(x.role)}</td><td>${esc(x.duration)}</td><td>${esc(x.addr)}</td></tr>`).join('')}</tbody></table>`:'';
+      html=`<div class="cv-layout theme-bdtable"><div class="bd-title">${photo}<h2>CURRICULUM VITAE</h2><p>OF</p><h1 class="cv-name">${name}</h1><div class="cv-contact">${contact}</div></div>${objective}${sec('Personal Details',`<table class="bd-kv">${kv}</table>`)}${educationSec}${sec('Work Experience',expTable)}${skillsSec}${trainingSec}${languagesSec}${referencesSec}${sig}</div>`;break;}
     case 'govt':
       html=`<div class="cv-layout theme-govt"><div class="cv-govt-title"><h2>CURRICULUM VITAE</h2><p>${title||'PERSONAL INFORMATION & PROFESSIONAL PROFILE'}</p></div>${sec('Personal Information',`<div class="cv-govt-personal-wrap"><table class="cv-govt-personal">${personalRows}<tr><td>Mobile Number</td><td>${esc(val('phone'))}</td></tr><tr><td>Email</td><td>${esc(val('email'))}</td></tr></table>${photo}</div>`)}${objective}${educationSec}${experienceSec}${skillsSec}${trainingSec}${languagesSec}${referencesSec}${sig}</div>`;break;
     default:
